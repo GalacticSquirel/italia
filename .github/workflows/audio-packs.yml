@@ -76,7 +76,7 @@ jobs:
           echo "matrix=$(jq -c '{include: .}' work/plan/matrix.json)" >> "$GITHUB_OUTPUT"
           echo "count=$(jq length work/plan/matrix.json)" >> "$GITHUB_OUTPUT"
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: plan
           path: audio/work/plan
@@ -123,7 +123,7 @@ jobs:
           uv run python -m italia_audio --work work
           synth --pack ${{ matrix.pack }} --part ${{ matrix.part }} --parts ${{ matrix.parts }}
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: out-${{ matrix.pack }}-${{ matrix.part }}
           path: audio/work/out
